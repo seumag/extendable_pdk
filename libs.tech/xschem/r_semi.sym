@@ -1,0 +1,28 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=primitive       
+format="@name @pinlist @symname w=@w l=@l"
+template="name=X1 w=25u l=100u"
+description="Semiconductor Resistor"}
+V {}
+S {type=primitive       
+format="@name @pinlist @symname w=@w l=@l"
+template="name=X1 w=25u l=100u"}
+E {}
+B 5 17.5 -22.5 22.5 -17.5 {name=i
+dir=inout
+pinnumber=1}
+B 5 102.5 -22.5 107.5 -17.5 {name=d
+dir=inout
+pinnumber=2}
+P 4 5 30 -30 30 -10 90 -10 90 -30 30 -30 {}
+P 4 2 30 -20 20 -20 {}
+P 4 2 110 -20 90 -20 {}
+T {@name
+@w
+@l
+
+} 50 -50 0 0 0.1 0.1 {}
+T {@0#:pinnumber} -20 -30 0 0 0.1 0.1 {}
+T {@1#:pinnumber} 90 -40 0 0 0.1 0.1 {}

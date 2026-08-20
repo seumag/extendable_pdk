@@ -1,0 +1,6 @@
+* --- Metal-Insulator-Metal  Capacitor ---
+.include tech_params.sp
+
+.subckt mim_cap top bottom  w=50u l=50u
+C1 top bottom {cox_n*l*w}
+.ends

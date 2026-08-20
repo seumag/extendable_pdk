@@ -1,0 +1,18 @@
+** sch_path: /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/xschem/prueba.sch
+**.subckt prueba
+R1 Vcc out 1Meg m=1
+V2 Vcc GND 3
+X1 out Vg GND tft_n w=50u l=10u m=1
+V1 Vg GND PULSE(0 3 10u 100n 100n 500u 1000u)
+**** begin user architecture code
+
+.tran 10n 2000u uic
+.save all
+
+
+.include /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/ngspice/tft_n.sp
+
+**** end user architecture code
+**.ends
+.GLOBAL GND
+.end

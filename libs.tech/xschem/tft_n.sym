@@ -1,0 +1,38 @@
+v {xschem version=3.4.5 file_version=1.2
+}
+G {}
+K {type=primitive
+format="@name @pinlist @symname w=@w l=@l m=@m"
+template="name=X1 w=10u l=10u m=1"
+description="n-type TFT, behavioral"}
+V {}
+S {type=subcircuit
+format="@name @spice_pinlist @symname w=@w l=@l m=@m"
+template="name=X1 w=10u l=10u m=1"
+description="n-type TFT, behavioral"}
+E {}
+L 4 20 -40 50 -40 {}
+L 4 50 -60 50 -20 {}
+L 4 70 -70 70 -60 {}
+L 4 60 -60 70 -60 {}
+L 4 60 -60 60 -20 {}
+L 4 60 -20 70 -20 {}
+L 4 70 -20 70 -10 {}
+B 5 67.5 -72.5 72.5 -67.5 {name=d
+dir=inout
+pinnumber=1
+}
+B 5 17.5 -42.5 22.5 -37.5 {name=g
+dir=inout
+pinnumber=2
+}
+B 5 67.5 -12.5 72.5 -7.5 {name=s
+dir=inout
+pinnumber=3
+
+}
+T {@name
+} 90 -55 0 0 0.4 0.4 {}
+T {@#0:pinnumber} 10 -60 0 0 0.2 0.2 {}
+T {@#2:pinnumber} 45 -10 0 0 0.2 0.2 {}
+T {@#1:pinnumber} 40 -90 0 0 0.2 0.2 {}
