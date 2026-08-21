@@ -3,6 +3,9 @@
   <name>mutable</name>
   <description>Minimal and Extendable Thin Film Tech</description>
   <group/>
-  <base-path/>
+  <dbu>1</dbu>
+  <base-path></base-path>
+  <original-base-path></original-base-path>
   <layer-properties-file>mutable.lyp</layer-properties-file>
+  <add-other-layers>true</add-other-layers>
 </technology>

@@ -3,7 +3,8 @@ v {xschem version=3.4.5 file_version=1.2
 G {}
 K {type=primitive       
 format="@name @pinlist @symname w=@w l=@l"
-template="name=X1 w=50u l=50u"}
+template="name=X1 w=50u l=50u"
+description="Metal Insulator Metal Capacitor"}
 V {}
 S {type=primitive       
 format="@name @pinlist @symname w=@w l=@l"

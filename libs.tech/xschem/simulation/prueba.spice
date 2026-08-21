@@ -1,0 +1,55 @@
+** sch_path: /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/xschem/prueba.sch
+**.subckt prueba
+V1 Vg GND PULSE(0 3 10u 100n 100n 500u 1000u)
+X2 Vg net2 r_semi w=1u l=100u
+X1 out GND mim_cap w=500u l=500u
+X3 out GND mim_cap w=500u l=500u
+X4 Vg out GND tft_n w=10u l=10u m=1
+x5 net3 net1 out GND inv
+x6 Vg out_ring inv_out GND ring_osc
+X7 net1 inv_out r_semi w=25u l=100u
+**** begin user architecture code
+
+.tran 10n 2000u uic
+.save all
+
+
+.include /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/ngspice/tft_n.sp
+
+
+.include /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/ngspice/r_semi.sp
+
+
+.include /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/ngspice/mim_cap.sp
+
+**** end user architecture code
+**.ends
+
+* expanding   symbol:  inv.sym # of pins=4
+** sym_path: /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/xschem/inv.sym
+** sch_path: /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/xschem/inv.sch
+.subckt inv Vcc out in Vss
+*.iopin Vcc
+*.iopin out
+*.iopin in
+*.iopin Vss
+X1 out in Vss tft_n w=200u l=10u m=1
+X2 Vcc out r_semi w=25u l=100u
+.ends
+
+
+* expanding   symbol:  ring_osc.sym # of pins=4
+** sym_path: /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/xschem/ring_osc.sym
+** sch_path: /home/sebastian/proyectos/PLD/Layouts/toy_pdk/libs.tech/xschem/ring_osc.sch
+.subckt ring_osc Vcc out in Vss
+*.iopin out
+*.iopin Vss
+*.iopin Vcc
+*.iopin in
+x1 Vcc net1 in Vss inv
+x2 Vcc net2 net1 Vss inv
+x3 Vcc out net2 Vss inv
+.ends
+
+.GLOBAL GND
+.end
